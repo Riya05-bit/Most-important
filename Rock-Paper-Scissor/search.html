@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results</title>
+  <link rel="stylesheet" href="search.css">
+</head>
+<body>
+
+  <h2>Search Results</h2>
+  <button onclick="window.location.href='index.html'">Back to Home</button>
+
+  <div id="product-container"></div>
+
+  <script>
+    const container = document.getElementById('product-container');
+
+    // Get products from localStorage
+    const results = JSON.parse(localStorage.getItem('searchResults')) || [];
+
+    if(results.length === 0){
+      container.innerHTML = "<p>No products found.</p>";
+    } else {
+      results.forEach(p => {
+        const card = document.createElement('div');
+        card.classList.add('product-card');
+        card.innerHTML = `
+          <img src="${p.image}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <p>${p.category}</p>
+          <p>₹${p.price}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
